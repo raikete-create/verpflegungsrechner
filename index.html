@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#122638"><meta name="apple-mobile-web-app-title" content="Verpflegung">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
-<title>Triathlon-Verpflegungsrechner 2.3</title>
+<title>Triathlon-Verpflegungsrechner 2.4</title>
 <style>
 :root{color-scheme:light;--ink:#172b3b;--muted:#526679;--border:#dce4e9;--blue:#126a82;--bg:#edf2f5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
@@ -12,25 +12,26 @@ main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:w
 .custom-details{margin-top:16px;border:1px solid var(--border);border-radius:11px;padding:12px}.custom-details summary{padding:4px 0}.custom-product{margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#f7f9fa}.custom-product h3{margin:0 0 10px}.custom-product .fields{gap:10px}.custom-product label{min-width:0}#intensity-info{font-weight:400}
 </style></head>
 <body><main>
-<header><img src="icon-180.png" alt=""><div><h1>Verpflegungsrechner 2.3</h1><p>Triathlon · Lauftraining · Wettkampf</p></div></header><div id="appstatus" class="note" role="status">Web-App wird vorbereitet …</div>
+<header><img src="icon-180.png" alt=""><div><h1>Verpflegungsrechner 2.4</h1><p>Triathlon · Lauftraining · Wettkampf</p></div></header><div id="appstatus" class="note" role="status">Web-App wird vorbereitet …</div>
 <section><h2>Belastung &amp; Umgebung</h2><div class="fields">
 <label>Einheit<select id="mode"><option value="easy">Lockeres Training</option><option value="hard">Intensives Lauftraining</option><option value="long">Langer Lauf</option><option value="half" selected>Halbmarathon</option><option value="bike">Radtraining / Triathlon-Rad</option></select></label>
-<label>Trainingsintensität<select id="intensity"><option value="auto" selected>Automatisch (je nach Einheit)</option><option value="ga1">GA1 – locker / Grundlage</option><option value="ga2">GA2 – zügig / Ausdauer</option><option value="threshold">Schwelle / intensiv</option><option value="race">Wettkampf</option></select><small id="intensity-info">Die Kohlenhydrat-Ampel richtet sich auch nach der Intensität.</small></label>
+<label>Trainingsintensität<select id="intensity"><option value="auto" selected>Automatisch (je nach Einheit)</option><option value="ga1">GA1 – locker / Grundlage</option><option value="ga2">GA2 – zügig / Ausdauer</option><option value="threshold">Schwelle / intensiv</option><option value="race">Wettkampf</option></select><small id="intensity-info">Kohlenhydrate und Flüssigkeit berücksichtigen die Intensität.</small></label>
 <label>Dauer (Minuten)<input id="duration" type="number" min="1" max="1440" step="1" value="85"></label>
 <label>Umgebung<select id="location"><option value="indoor" selected>Indoor / Laufband / Rolle</option><option value="outdoor">Outdoor</option></select></label>
-<label>Temperatur (°C, Luft)<input id="temp" type="number" min="-20" max="50" value="20"></label>
+<label>Temperatur (°C, Luft)<input id="temp" type="number" min="-20" max="50" step="any" value="20"></label>
+<label>Relative Luftfeuchtigkeit (%, optional)<input id="humidity" type="number" min="0" max="100" step="any" placeholder="Nicht bekannt"></label>
 <label>Schwitzverhalten<select id="level"><option value="low">Gering</option><option value="normal">Normal</option><option value="high" selected>Stark</option></select></label>
 <label>Körpergewicht (kg)<input id="weight" type="number" min="30" max="250" step="0.1" value="75"></label>
 <label>Gemessene / geschätzte Schweißrate (l/h, optional)<input id="sweat" type="number" min="0" max="4" step="any" placeholder="Nicht bekannt"></label>
 <label>Schweiß-Natrium (mg/l, optional)<input id="sweatna" type="number" min="0" max="4000" step="any" placeholder="Nicht bekannt"></label>
-</div><p class="muted">Wähle die tatsächliche Intensität. Eine passende Schweißmessung hat Vorrang vor den Umgebungsschätzungen.</p></section>
+</div><input id="sweatContext" type="hidden" value=""><p id="sweat-status" class="muted"></p><button id="confirm-sweat" class="secondary" type="button" hidden>Schweißrate für diese Bedingungen bestätigen</button><p class="muted">Die Schweißrate nur aus vergleichbaren Bedingungen übernehmen. Bei geänderten Einflussfaktoren wird ein alter Messwert nicht automatisch verwendet.</p></section>
 <section><h2>Verpflegung während der Einheit</h2><div class="products">
 <div class="product"><label for="sis">SiS GO Isotonic<small>22 g KH je Gel</small></label><input id="sis" type="number" min="0" max="100" step="1" value="0" aria-label="SiS Gels"></div>
 <div class="product"><label for="gel">Maurten Gel 100<small>25 g KH je Gel</small></label><input id="gel" type="number" min="0" max="100" step="1" value="2" aria-label="Maurten Gels"></div>
 <div class="product"><label for="mix">Maurten Drink Mix 160<small>39 g KH / 500 ml je Portion</small></label><input id="mix" type="number" min="0" max="100" step="1" value="0" aria-label="Maurten Drink Mix Portionen"></div>
 <div class="product"><label for="cube">PowerBar Fuel Cubes<small>30 g KH je erfasster Portion</small></label><input id="cube" type="number" min="0" max="100" step="any" value="0" aria-label="Fuel Cubes Portionen"></div>
 <div class="product"><label for="vital">Vital Drink, fertig gemischt<small>Liter</small></label><input id="vital" type="number" min="0" max="50" step="any" value="0.5"></div>
-<div class="product"><label for="conc">Vital-Konzentrat<small>ml je Liter fertiges Getränk</small></label><input id="conc" type="number" min="0" max="1000" step="any" value="12.35"></div>
+<div class="product"><label for="conc">Vital-Konzentrat<small>ml je Liter fertiges Getränk</small></label><input id="conc" type="number" min="0" max="1000" step="any" value="12.45"></div>
 <div class="product"><label for="salt">Zusätzliches Salz<small>Gramm gesamt (nicht Natrium)</small></label><input id="salt" type="number" min="0" max="50" step="any" value="0.5"></div>
 <div class="product"><label for="banana">Banane (mittelgroß)<small>ca. 24 g verfügbare KH / 105 kcal</small></label><input id="banana" type="number" min="0" max="100" step="any" value="0"></div>
 <div class="product"><label for="water">Zusätzliches Wasser<small>Liter</small></label><input id="water" type="number" min="0" max="50" step="any" value="0"></div>
@@ -66,12 +67,12 @@ main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:w
 </div><p id="measurement" class="note">Vor und nach der Einheit trocken und möglichst ohne Kleidung wiegen.</p><button id="usesweat" disabled type="button">Schweißrate oben übernehmen</button><p class="muted">Schätzung: (Gewicht vorher − nachher + Trinkmenge − Urinmenge) / Dauer in Stunden. Nur für vergleichbare Bedingungen verwenden; Messfehler und sonstige Massenverluste sind möglich.</p></section>
 <section><details><summary>Berechnungsgrundlagen &amp; Quellen</summary>
 <p>Produktwerte aus Version 1: SiS 22 g KH / 87 kcal / ca. 4 mg Natrium; Maurten Gel 25 g / 100 kcal / 20 mg; Drink Mix 39 g / 160 kcal / 210 mg; Fuel Cubes 30 g / ca. 120 kcal / 200 mg pro Portion. Vital-Konzentrat je 100 ml: 4,2 g KH / 43 kcal / 396 mg Natrium. 1 g Salz ≈ 400 mg Natrium. Banane (118 g essbarer Anteil) ca. 24 g KH ohne Ballaststoffe / 105 kcal / 1 mg Natrium (USDA, Schätzwert; Größe und Reife variieren). Produktetiketten bei Änderungen prüfen.</p>
-<p>Kohlenhydrate: Planungsorientierung nach Dauer und Intensität. Über 150 Minuten GA1 30–50, GA2 40–60, Schwelle/Wettkampf 60–90 g/h als anpassbare Bereiche, keine Mindestverpflichtung. Nicht den gesamten Energieverbrauch während der Einheit ersetzen; bei kürzeren lockeren Einheiten sind keine zusätzlichen Kohlenhydrate vorgeschrieben. Bei langen Einheiten bis 90 g/h nur mit trainierter Verträglichkeit und geeigneten Produkten. Flüssigkeit: der allg. Startbereich 0,4–0,8 l/h wird anhand von Umgebung, Dauer und Schwitzverhalten heuristisch angepasst; kein individueller Bedarf. Bei kurzer, kühler Belastung kann der Bedarf geringer sein. Gemessene Verluste dienen als Obergrenze für den Plan, nicht als Pflichtziel zum vollständigen Ersatz. Die Natriumampel nutzt grobe Planungsheuristiken (keine individuelle Salzverordnung); mit gemessenem Schweiß-Natrium zeigt sie zusätzlich den Verlust. Die Getränkekonzentration ist ein Durchschnitt über alle erfassten Getränke, nicht über einzelne Flaschen.</p>
-<p>Quellen: <a href="https://www.ais.gov.au/nutrition/supplements/group_a/sports_foods/sports_gel">Australian Institute of Sport: Sports Gels</a> · <a href="https://doi.org/10.1007/s40279-014-0148-z">Jeukendrup: individualisierte Kohlenhydratzufuhr</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/">NATA: Fluid Replacement for the Physically Active</a>. Die genauen Ampelschwellen sind bewusst vereinfachte Planungsregeln, keine klinisch validierten Grenzwerte.</p>
+<p>Kohlenhydrate: Planungsorientierung nach Dauer und Intensität. Über 150 Minuten GA1 30–50, GA2 40–60, Schwelle/Wettkampf 60–90 g/h als anpassbare Bereiche, keine Mindestverpflichtung. Nicht den gesamten Energieverbrauch während der Einheit ersetzen; bei kürzeren lockeren Einheiten sind keine zusätzlichen Kohlenhydrate vorgeschrieben. Bei langen Einheiten bis 90 g/h nur mit trainierter Verträglichkeit und geeigneten Produkten. Flüssigkeit: der allgemeine Startbereich 0,4–0,8 l/h bei normalem Schwitzen wird anhand von Sportart, Umgebung, Dauer, Intensität, Schwitzverhalten und Temperatur stufenlos heuristisch angepasst; bei Wärme kann hohe Luftfeuchte den Hinweis verstärken. Die Koeffizienten sind frei gewählte Planungsannahmen, keine validierte Vorhersage des Schweißverlusts. Bei hoher Hitze ohne passenden Messwert wird die Flüssigkeitsampel neutral angezeigt. Die separate Hitzeampel ist kein WBGT und kennt weder Sonnenstrahlung, Wind noch Hitzeakklimatisation. Messungen aus kühleren Bedingungen nicht ungeprüft auf Hitze übertragen. Bei kurzer, kühler Belastung kann der Bedarf geringer sein. Gemessene Verluste dienen als Obergrenze für den Plan, nicht als Pflichtziel zum vollständigen Ersatz. Die Natriumampel nutzt grobe Planungsheuristiken (keine individuelle Salzverordnung); mit gemessenem Schweiß-Natrium zeigt sie zusätzlich den Verlust. Die Getränkekonzentration ist ein Durchschnitt über alle erfassten Getränke, nicht über einzelne Flaschen.</p>
+<p>Quellen: <a href="https://www.ais.gov.au/nutrition/supplements/group_a/sports_foods/sports_gel">Australian Institute of Sport: Sports Gels</a> · <a href="https://doi.org/10.1007/s40279-014-0148-z">Jeukendrup: individualisierte Kohlenhydratzufuhr</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/">NATA: Fluid Replacement for the Physically Active</a> · <a href="https://doi.org/10.1136/bjsports-2022-105942">IOC: Sportveranstaltungen bei Hitze</a>. Die genauen Ampelschwellen sind bewusst vereinfachte Planungsregeln, keine klinisch validierten Grenzwerte.</p>
 <p>Bei Erkrankungen oder ärztlich verordneter Flüssigkeits-/Salzbeschränkung gelten individuelle medizinische Vorgaben. Bei sehr hoher Schweißrate individuelle Beratung erwägen.</p></details></section>
 <section class="actions"><button type="button" id="export-pdf">PDF erstellen / drucken</button><button type="button" class="secondary" id="reset">Beispiel zurücksetzen</button></section>
 <section id="pdf-panel" hidden aria-live="polite"><h2>Dein PDF</h2><p id="pdf-status">Die PDF-Datei wurde erstellt.</p><div class="actions"><a id="pdf-download" class="button-link" download>PDF speichern / öffnen</a><button type="button" id="pdf-share" hidden>PDF teilen / drucken</button></div><p class="muted">Auf dem iPhone im Teilen-Menü „In Dateien sichern“ oder „Drucken“ wählen.</p></section>
-<footer>Version 2.3 · Web-App · Eingaben werden lokal auf diesem Gerät gespeichert; keine Übertragung der Eingaben.</footer>
+<footer>Version 2.4 · Web-App · Eingaben werden lokal auf diesem Gerät gespeichert; keine Übertragung der Eingaben.</footer>
 </main><script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -84,7 +85,7 @@ function band(x,l,h,scale=Math.max(h-l,h*.25,0.01)){
  const delta=(x<l?l-x:x-h)/scale;
  return delta<=.25?"yellow":delta<=1?"orange":"red";
 }
-function tile(name,value,detail,cls="neutral"){return '<div class="tile '+cls+'"><div class="top">'+name+'<span class="badge">'+labels[cls]+'</span></div><strong>'+value+'</strong><small>'+detail+'</small></div>'}
+function tile(name,value,detail,cls="neutral",badge=labels[cls]){return '<div class="tile '+cls+'"><div class="top">'+name+'<span class="badge">'+badge+'</span></div><strong>'+value+'</strong><small>'+detail+'</small></div>'}
 function total(name,value){return '<div class="total"><small>'+name+'</small><strong>'+value+'</strong></div>'}
 function valid(ids){return ids.every(id=>$(id).validity.valid&&($(id).value===""||Number.isFinite(n(id))))}
 const required=["duration","temp","weight","sis","gel","mix","cube","vital","conc","salt","water","banana"];
@@ -112,16 +113,44 @@ function customTotals(){
  }
  return out;
 }
+function sweatSignature(){
+ return JSON.stringify([$("mode").value,intensityMode(),$("location").value,n("temp"),$("humidity").value===""?null:n("humidity"),$("level").value,n("weight")]);
+}
+function heatAssessment(temp,humidity,intensity,t){
+ const hard=intensity==="threshold"||intensity==="race";
+ let grade=temp>=35?3:temp>=30?2:temp>=25?1:0;
+ if(temp>=25&&humidity!==null&&humidity>=70)grade=Math.min(3,grade+1);
+ if(temp>=30&&(hard||t>=2))grade=Math.min(3,grade+1);
+ const states=["green","yellow","orange","red"],names=["Geringerer Hitzehinweis","Erhöht","Hoch","Sehr hoch"];
+ const advice=["Keine erhöhte Warnstufe anhand der Eingaben; kein Sicherheitsnachweis.","Kühlung, Trinkmöglichkeiten und Belastung prüfen.","Belastung reduzieren oder in kühlere Bedingungen verlegen.","Training bei diesen Bedingungen nicht wie geplant durchführen; kühlere Zeit/Umgebung wählen. Flüssigkeit allein schützt nicht vor Hitzekrankheit."];
+ return {grade,state:states[grade],name:names[grade],detail:advice[grade]+" Lufttemperatur "+fmt(temp,1)+" °C"+(humidity===null?", Luftfeuchte unbekannt":", "+fmt(humidity,1)+" % rF")+". Vereinfachter Hinweis, kein WBGT; Sonne, Wind und Akklimatisation fehlen."};
+}
+function fluidEstimate(mode,loc,level,temp,humidity,intensity,t){
+ let [lo,hi]=level==="low"?[.25,.55]:level==="high"?[.55,.85]:[.4,.8];
+ const exertion={ga1:0,ga2:.04,threshold:.08,race:.1}[intensity];
+ const sport=(mode==="bike"?0:.04)+(loc==="indoor"?.03:0);
+ // Continuous, illustrative planning adjustments, not a validated sweat prediction.
+ const thermal=(temp-20)*(temp>=20?.015:.005);
+ const humid=humidity===null?0:Math.min(.08,Math.max(0,temp-20)/15*Math.max(0,humidity-50)/50*.08);
+ lo=Math.max(0,lo+exertion+sport+thermal+humid);
+ hi=Math.max(lo+.15,hi+exertion+sport+thermal*1.1+humid);
+ lo=Math.min(1.05,lo);hi=Math.min(1.25,hi);
+ if(t<1&&level!=="high"&&temp<25)lo=0;
+ return [Math.round(lo*100)/100,Math.round(hi*100)/100];
+}
 function update(){
  const intensity=intensityMode();
+ const entered=$("sweat").value!=="", matching=entered&&$("sweatContext").value===sweatSignature();
+ $("sweat-status").textContent=entered?(matching?"Schweißrate gilt für die aktuell bestätigten Bedingungen.":"Gespeicherte Schweißrate passt nicht automatisch zu diesen Bedingungen. Nur bestätigen, wenn die Messung vergleichbar ist."):"Ohne passende Messung werden grobe Planungsschätzungen angezeigt.";
+ $("confirm-sweat").hidden=!entered||matching;
  $("intensity-info").textContent="Aktiv: "+intensityNames[intensity]+($("intensity").value==="auto"?" (automatisch)":"");
- if(!valid([...required,...customIds,...customKcalIds,"sweat","sweatna"])||[...required,...customIds].some(id=>$(id).value==="")){
+ if(!valid([...required,...customIds,...customKcalIds,"sweat","sweatna","humidity"])||[...required,...customIds].some(id=>$(id).value==="")){
  $("results").innerHTML='<p class="error">Bitte alle Pflichtwerte gültig und nicht negativ eingeben.</p>';$("totals").innerHTML="";$("note").textContent="";return}
  const t=n("duration")/60, mode=$("mode").value, loc=$("location").value, level=$("level").value, temp=n("temp"), weight=n("weight");
  const a=n("sis"),b=n("gel"),c=n("mix"),d=n("cube"),v=n("vital"),q=v*n("conc"),salt=n("salt");
  const banana=n("banana"),extra=customTotals();
  const f=v+c*.5+n("water")+extra.litres,kh=22*a+25*b+39*c+30*d+.042*q+24*banana+extra.kh,drinkna=210*c+3.96*q+400*salt+extra.drinkNa,na=4*a+20*b+210*c+200*d+3.96*q+400*salt+banana+extra.na,e=87*a+100*b+160*c+120*d+.43*q+105*banana+extra.kcal;
- const fr=f/t,nr=na/t,kr=kh/t, swKnown=$("sweat").value!=="",sw=n("sweat"),snKnown=$("sweatna").value!=="",sn=n("sweatna"), notes=[];
+ const fr=f/t,nr=na/t,kr=kh/t, swKnown=matching,sw=n("sweat"),snKnown=$("sweatna").value!=="",sn=n("sweatna"), notes=[];
  let [kl,khigh]=carbBand(n("duration"),intensity);
  let kc=band(kr,kl,khigh,Math.max(20,khigh-kl));
  if(kr<kl)notes.push("Kohlenhydrate: "+fmt(kl*t-kh,1)+" g unter dem unteren Planungswert für "+intensityNames[intensity]+". Bei Bedarf durch Getränke, Lebensmittel oder Gels ergänzen; Verträglichkeit berücksichtigen.");
@@ -129,11 +158,10 @@ function update(){
  if(khigh>=90)notes.push("Wettkampf-/Intensivbereich: hohe KH-Raten mit trainierter Verträglichkeit und passenden Kohlenhydratquellen erproben.");
  if(extra.estimated)notes.push("Energie eigener Produkte ohne kcal-Angabe: nur auf Basis eingetragener KH geschätzt; übrige Nährstoffe fehlen.");
 
- let fl=.4,fh=.8,fc,fd;
- if(level==="low"){fl=.25;fh=.55}else if(level==="high"){fl=.55;fh=.85}
- if(loc==="indoor"&&level==="high"){fl+=.05;fh+=.05}
- if(temp>=26){fl+=.1;fh+=.15}else if(loc==="outdoor"&&temp<=10){fl=Math.max(0,fl-.1);fh-=.1}
- if(t<1&&level!=="high"){fl=0}
+ const humidity=$("humidity").value===""?null:n("humidity"),heat=heatAssessment(temp,humidity,intensity,t);
+ let [fl,fh]=fluidEstimate(mode,loc,level,temp,humidity,intensity,t),fc,fd;
+ if(entered&&!matching)notes.push("Schweißrate: alter Wert wird wegen geänderter oder nicht bestätigter Bedingungen nicht verwendet.");
+ if(heat.grade>=2)notes.push("Hitze: "+heat.detail);
  if(swKnown){
    const loss=sw*t, net=loss-f, percent=net/weight*100;
    fl=Math.max(0,sw-0.02*weight/t);fh=sw;
@@ -143,9 +171,11 @@ function update(){
    else if(percent>2)notes.push("Flüssigkeit: der prognostizierte Verlust liegt über 2 % des Körpergewichts. Plan und Bedingungen überprüfen; nicht pauschal den gesamten Verlust ersetzen.");
  }else{
    fc=band(fr,fl,fh,.35);
-   fd="Geschätzter Planungsbereich "+range(fl,fh,2)+" l/h · "+range(fl*t,fh*t,2)+" l insgesamt. Keine Schweißmessung hinterlegt.";
-   if(fr<fl)notes.push("Flüssigkeit: "+fmt((fl-fr)*t,2)+" l unter dem unteren geschätzten Planungswert. Tatsächliche Verluste und Durst berücksichtigen.");
-   if(fr>fh)notes.push("Flüssigkeit: über dem geschätzten Planungsbereich. Schweißrate prüfen und nicht über Verluste hinaus trinken.");
+   fd="Grobe Modellorientierung "+range(fl,fh,2)+" l/h · "+range(fl*t,fh*t,2)+" l insgesamt. Keine passende Schweißmessung.";
+   if(heat.grade>=2){
+     fc="neutral";fd+=" Bei hoher Hitze keine Trinkmengenfreigabe; Modell nicht als Trinkziel verwenden.";
+   }else if(fr<fl)notes.push("Flüssigkeit: "+fmt((fl-fr)*t,2)+" l unter dem unteren geschätzten Planungswert. Tatsächliche Verluste und Durst berücksichtigen.");
+   if(fr>fh)notes.push("Flüssigkeit: über dem groben Planungsbereich. Schweißrate prüfen und nicht über Verluste hinaus trinken.");
  }
  let nl=t<1?0:200,nh=t<1?300:500;
  if(t>=1&&level==="high"){nl=300;nh=600}
@@ -160,11 +190,12 @@ function update(){
    else if(nr<=sodiumLoss&&nr>nh){nc="yellow"}
  }
  if(nc==="orange"||nc==="red")notes.push("Natrium: Menge und Produktetiketten prüfen; ein pauschaler Salzzusatz ist nicht nötig. Bei hoher Schweißrate hilft eine individuelle Messung.");
+ if(heat.grade>=2&&fc==="green"){fc="yellow";fd+=" Hitzehinweis unabhängig beachten.";}
  const concentration=f?drinkna/f:0, minConc=t<1?0:300,maxConc=700;
  let cc=f?band(concentration,minConc,maxConc,400):"neutral";
  if(salt>0&&f===0){cc="neutral";notes.push("Salz ist eingetragen, aber keine Getränkemenge. Bitte den Plan prüfen.")}
  if(salt>0&&v===0&&n("water")===0&&c>0&&extra.litres===0){notes.push("Maurten separat nach Packungsanleitung mischen; Salz nicht in den Maurten Drink Mix geben.")}
- $("results").innerHTML=tile("Kohlenhydrate / Stunde",fmt(kr,1)+" g",intensityNames[intensity]+": "+range(kl,khigh)+" g/h · "+range(kl*t,khigh*t)+" g insgesamt.",kc)+tile("Flüssigkeit / Stunde",fmt(fr,2)+" l",fd,fc)+tile("Natrium / Stunde",fmt(nr)+" mg",nd,nc)+tile("Natrium im Getränk",f?fmt(concentration)+" mg/l":"–",f?"Grobe Orientierung "+range(minConc,maxConc)+" mg/l (Durchschnitt aller Getränke; ohne feste Produkte/Gels).":"Keine Getränkemenge erfasst.",cc);
+ $("results").innerHTML=tile("Kohlenhydrate / Stunde",fmt(kr,1)+" g",intensityNames[intensity]+": "+range(kl,khigh)+" g/h · "+range(kl*t,khigh*t)+" g insgesamt.",kc)+tile("Flüssigkeit / Stunde",fmt(fr,2)+" l",fd,fc)+tile("Natrium / Stunde",fmt(nr)+" mg",nd,nc)+tile("Natrium im Getränk",f?fmt(concentration)+" mg/l":"–",f?"Grobe Orientierung "+range(minConc,maxConc)+" mg/l (Durchschnitt aller Getränke; ohne feste Produkte/Gels).":"Keine Getränkemenge erfasst.",cc)+tile("Hitzeampel",heat.name,heat.detail,heat.state,"Hitzehinweis");
  $("totals").innerHTML=total("Kohlenhydrate gesamt",fmt(kh,1)+" g")+total("Flüssigkeit gesamt",fmt(f,2)+" l")+total("Natrium gesamt",fmt(na)+" mg")+total(extra.estimated?"Energie teilweise geschätzt":"Energie aufgenommen",fmt(e)+" kcal");
  $("note").innerHTML="<strong>Planungshinweise</strong>"+(notes.length?"<ul>"+notes.map(x=>"<li>"+x+"</li>").join("")+"</ul>":"<p>Keine auffällige Abweichung in den gewählten Planungsbereichen. Mengen im Training erproben.</p>");
 }
@@ -177,12 +208,13 @@ function measurement(){
  if(rate<0||rate>4||!Number.isFinite(rate)){$("measurement").textContent="Messwerte ergeben keine plausible Schweißrate für diesen Rechner. Bitte Eingaben prüfen.";return}
  measured=rate;$("measurement").textContent="Geschätzte Schweißrate: "+fmt(rate,2)+" l/h. Netto-Gewichtsänderung: "+fmt((n("post")-n("pre"))/n("pre")*100,1)+" %.";$("usesweat").disabled=false;
 }
-$("usesweat").addEventListener("click",()=>{if(measured!==null){$("sweat").value=measured.toFixed(2);$("weight").value=$("pre").value;update();$("results").scrollIntoView({behavior:"smooth",block:"center"})}});
+$("usesweat").addEventListener("click",()=>{if(measured!==null){$("sweat").value=measured.toFixed(2);$("weight").value=$("pre").value;$("sweatContext").value=sweatSignature();update();$("results").scrollIntoView({behavior:"smooth",block:"center"})}});
 const fields=[...document.querySelectorAll("input,select")],defaults=fields.map(el=>el.value);
 const storageKey="triathlon-verpflegung-v21";
 function persist(){try{const data={};fields.forEach(el=>data[el.id]=el.value);localStorage.setItem(storageKey,JSON.stringify(data));}catch(e){ $("appstatus").textContent="Lokale Speicherung ist im aktuellen Browser nicht verfügbar."; }}
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved&&typeof saved==="object"){fields.forEach(el=>{if(typeof saved[el.id]==="string"){if(el.tagName==="SELECT"){if([...el.options].some(o=>o.value===saved[el.id]))el.value=saved[el.id]}else el.value=saved[el.id]}});}}catch(e){}
-fields.forEach(el=>el.addEventListener("input",()=>{update();measurement();persist()}));
+fields.forEach(el=>el.addEventListener("input",()=>{if(el.id==="sweat")$("sweatContext").value=sweatSignature();update();measurement();persist()}));
+$("confirm-sweat").addEventListener("click",()=>{$("sweatContext").value=sweatSignature();update();persist()});
 if([1,2,3].some(i=>n("customQty"+i)>0||$("customName"+i).value))$("custom-details").open=true;
 $("usesweat").addEventListener("click",persist);
 $("reset").addEventListener("click",()=>{fields.forEach((el,i)=>el.value=defaults[i]);update();measurement();persist()});
