@@ -1,6 +1,6 @@
 "use strict";
-const CACHE="triathlon-verpflegung-v2.4-1";
-const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png","./pdf-export.js"];
+const CACHE="triathlon-verpflegung-v2.5-1";
+const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png","./pdf-export.js?v=2.5"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });

@@ -3,22 +3,30 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#122638"><meta name="apple-mobile-web-app-title" content="Verpflegung">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
-<title>Triathlon-Verpflegungsrechner 2.4</title>
+<title>Triathlon-Verpflegungsrechner 2.5</title>
 <style>
 :root{color-scheme:light;--ink:#172b3b;--muted:#526679;--border:#dce4e9;--blue:#126a82;--bg:#edf2f5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
 main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:white;padding:25px;border-radius:20px;display:flex;align-items:center;gap:18px}header img{width:72px;height:72px;border-radius:16px}h1{font-size:clamp(23px,4vw,34px);line-height:1.15;margin:0 0 7px}header p{margin:0;color:#c5dce5;font-size:14px}h2{font-size:21px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}section{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:16px}p{margin:10px 0}.muted,small{color:var(--muted);font-size:13px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}input,select{width:100%;min-height:44px;background:white;color:var(--ink);border:1px solid #aebec8;border-radius:8px;font:inherit;padding:9px 10px}input:focus,select:focus{outline:2px solid #0094ae;outline-offset:1px}input:invalid{border-color:#b32a35}.product{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e8edf0}.product label{gap:1px}.product small{font-weight:400}.products{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--border);border-left:5px solid #8997a4;padding:15px;border-radius:12px;background:#f2f5f7;min-width:0}.tile .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:650}.tile strong{font-size:29px;display:block;margin:7px 0 3px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.tile small{display:block;color:inherit;opacity:.85}.badge{font-size:11px;border:1px solid currentColor;border-radius:20px;padding:2px 8px;white-space:nowrap}.green{background:#e5f4e9;border-color:#94caa1;border-left-color:#23834a;color:#17562e}.yellow{background:#fff5cb;border-color:#ded087;border-left-color:#b29313;color:#6b550a}.orange{background:#ffead8;border-color:#ecc29c;border-left-color:#dd710d;color:#844408}.red{background:#fce5e7;border-color:#e8a4ab;border-left-color:#bc303f;color:#8c2630}.neutral{color:#334b5c}.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.total{background:#f0f5f7;border-radius:9px;padding:12px}.total strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.total small{display:block}.legend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.legend .badge{padding:4px 9px}.note{border-left:3px solid #126a82;padding:8px 13px;background:#edf6f8;border-radius:4px;margin-top:14px;font-size:14px}ul{padding-left:20px;margin:8px 0}li{margin:5px 0}button{background:#126a82;color:white;border:0;border-radius:9px;min-height:44px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer}button.secondary{color:var(--ink);background:#e7edf1}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:3px solid #126a82;outline-offset:3px}.actions{display:flex;gap:10px;flex-wrap:wrap}a{color:#126a82}details summary{cursor:pointer;font-weight:650}footer{margin:15px 3px;color:var(--muted);font-size:12px}.error{color:#9e2431;background:#fce5e7;padding:12px;border-radius:8px} @media(max-width:640px){main{padding:12px}header{padding:18px;gap:12px}header img{width:54px;height:54px}section{padding:16px}.fields,.products{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.totals{grid-template-columns:repeat(2,1fr)}}@media print{body{background:white}main{padding:0;max-width:none}header{background:white;color:var(--ink);border:1px solid #bbb}header p{color:#555}section{padding:12px;margin:8px 0;break-inside:avoid}.actions{display:none}.tile,.total{print-color-adjust:exact;-webkit-print-color-adjust:exact}details{display:none}input,select{border:0;min-height:24px;padding:2px}}
 .button-link{display:inline-flex;align-items:center;min-height:44px;background:#126a82;color:white;padding:10px 18px;font-weight:650;border-radius:9px;text-decoration:none}[hidden]{display:none!important}@media print{#pdf-panel{display:none!important}}
 .custom-details{margin-top:16px;border:1px solid var(--border);border-radius:11px;padding:12px}.custom-details summary{padding:4px 0}.custom-product{margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#f7f9fa}.custom-product h3{margin:0 0 10px}.custom-product .fields{gap:10px}.custom-product label{min-width:0}#intensity-info{font-weight:400}
+/* Same palette and state as the separate heat tile. */
+#temp[data-heat="green"]{background:#e5f4e9;border-color:#23834a;color:#17562e}
+#temp[data-heat="yellow"]{background:#fff5cb;border-color:#b29313;color:#6b550a}
+#temp[data-heat="orange"]{background:#ffead8;border-color:#dd710d;color:#844408}
+#temp[data-heat="red"]{background:#fce5e7;border-color:#bc303f;color:#8c2630}
+#temp-heat{font-weight:600;display:block;font-size:13px}
+#temp-heat[data-heat="green"]{color:#17562e}#temp-heat[data-heat="yellow"]{color:#6b550a}#temp-heat[data-heat="orange"]{color:#844408}#temp-heat[data-heat="red"]{color:#8c2630}
+@media print{#temp[data-heat]{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head>
 <body><main>
-<header><img src="icon-180.png" alt=""><div><h1>Verpflegungsrechner 2.4</h1><p>Triathlon · Lauftraining · Wettkampf</p></div></header><div id="appstatus" class="note" role="status">Web-App wird vorbereitet …</div>
+<header><img src="icon-180.png" alt=""><div><h1>Verpflegungsrechner 2.5</h1><p>Triathlon · Lauftraining · Wettkampf</p></div></header><div id="appstatus" class="note" role="status">Web-App wird vorbereitet …</div>
 <section><h2>Belastung &amp; Umgebung</h2><div class="fields">
 <label>Einheit<select id="mode"><option value="easy">Lockeres Training</option><option value="hard">Intensives Lauftraining</option><option value="long">Langer Lauf</option><option value="half" selected>Halbmarathon</option><option value="bike">Radtraining / Triathlon-Rad</option></select></label>
 <label>Trainingsintensität<select id="intensity"><option value="auto" selected>Automatisch (je nach Einheit)</option><option value="ga1">GA1 – locker / Grundlage</option><option value="ga2">GA2 – zügig / Ausdauer</option><option value="threshold">Schwelle / intensiv</option><option value="race">Wettkampf</option></select><small id="intensity-info">Kohlenhydrate und Flüssigkeit berücksichtigen die Intensität.</small></label>
 <label>Dauer (Minuten)<input id="duration" type="number" min="1" max="1440" step="1" value="85"></label>
 <label>Umgebung<select id="location"><option value="indoor" selected>Indoor / Laufband / Rolle</option><option value="outdoor">Outdoor</option></select></label>
-<label>Temperatur (°C, Luft)<input id="temp" type="number" min="-20" max="50" step="any" value="20"></label>
+<label>Temperatur (°C, Luft)<input id="temp" type="number" min="-20" max="50" step="any" value="20" aria-describedby="temp-heat"><small id="temp-heat" role="status" aria-live="polite"></small></label>
 <label>Relative Luftfeuchtigkeit (%, optional)<input id="humidity" type="number" min="0" max="100" step="any" placeholder="Nicht bekannt"></label>
 <label>Schwitzverhalten<select id="level"><option value="low">Gering</option><option value="normal">Normal</option><option value="high" selected>Stark</option></select></label>
 <label>Körpergewicht (kg)<input id="weight" type="number" min="30" max="250" step="0.1" value="75"></label>
@@ -31,7 +39,7 @@ main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:w
 <div class="product"><label for="mix">Maurten Drink Mix 160<small>39 g KH / 500 ml je Portion</small></label><input id="mix" type="number" min="0" max="100" step="1" value="0" aria-label="Maurten Drink Mix Portionen"></div>
 <div class="product"><label for="cube">PowerBar Fuel Cubes<small>30 g KH je erfasster Portion</small></label><input id="cube" type="number" min="0" max="100" step="any" value="0" aria-label="Fuel Cubes Portionen"></div>
 <div class="product"><label for="vital">Vital Drink, fertig gemischt<small>Liter</small></label><input id="vital" type="number" min="0" max="50" step="any" value="0.5"></div>
-<div class="product"><label for="conc">Vital-Konzentrat<small>ml je Liter fertiges Getränk</small></label><input id="conc" type="number" min="0" max="1000" step="any" value="12.45"></div>
+<div class="product"><label for="conc">Vital-Konzentrat<small>ml je Liter fertiges Getränk</small></label><input id="conc" type="number" min="0" max="1000" step="any" value="12.55"></div>
 <div class="product"><label for="salt">Zusätzliches Salz<small>Gramm gesamt (nicht Natrium)</small></label><input id="salt" type="number" min="0" max="50" step="any" value="0.5"></div>
 <div class="product"><label for="banana">Banane (mittelgroß)<small>ca. 24 g verfügbare KH / 105 kcal</small></label><input id="banana" type="number" min="0" max="100" step="any" value="0"></div>
 <div class="product"><label for="water">Zusätzliches Wasser<small>Liter</small></label><input id="water" type="number" min="0" max="50" step="any" value="0"></div>
@@ -72,7 +80,7 @@ main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:w
 <p>Bei Erkrankungen oder ärztlich verordneter Flüssigkeits-/Salzbeschränkung gelten individuelle medizinische Vorgaben. Bei sehr hoher Schweißrate individuelle Beratung erwägen.</p></details></section>
 <section class="actions"><button type="button" id="export-pdf">PDF erstellen / drucken</button><button type="button" class="secondary" id="reset">Beispiel zurücksetzen</button></section>
 <section id="pdf-panel" hidden aria-live="polite"><h2>Dein PDF</h2><p id="pdf-status">Die PDF-Datei wurde erstellt.</p><div class="actions"><a id="pdf-download" class="button-link" download>PDF speichern / öffnen</a><button type="button" id="pdf-share" hidden>PDF teilen / drucken</button></div><p class="muted">Auf dem iPhone im Teilen-Menü „In Dateien sichern“ oder „Drucken“ wählen.</p></section>
-<footer>Version 2.4 · Web-App · Eingaben werden lokal auf diesem Gerät gespeichert; keine Übertragung der Eingaben.</footer>
+<footer>Version 2.5 · Web-App · Eingaben werden lokal auf diesem Gerät gespeichert; keine Übertragung der Eingaben.</footer>
 </main><script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -138,8 +146,21 @@ function fluidEstimate(mode,loc,level,temp,humidity,intensity,t){
  if(t<1&&level!=="high"&&temp<25)lo=0;
  return [Math.round(lo*100)/100,Math.round(hi*100)/100];
 }
+function updateTemperatureIndicator(intensity){
+ const field=$("temp"),hint=$("temp-heat");
+ if(!valid(["temp","humidity","duration"])||field.value===""||$("duration").value===""){
+   field.removeAttribute("data-heat");hint.removeAttribute("data-heat");
+   hint.textContent="Hitzeampel: gültige Temperatur und Belastungsdaten eingeben.";
+   return;
+ }
+ const status=heatAssessment(n("temp"),$("humidity").value===""?null:n("humidity"),intensity,n("duration")/60);
+ field.setAttribute("data-heat",status.state);hint.setAttribute("data-heat",status.state);
+ const message="Hitzeampel: "+status.name;
+ if(hint.textContent!==message)hint.textContent=message;
+}
 function update(){
  const intensity=intensityMode();
+ updateTemperatureIndicator(intensity);
  const entered=$("sweat").value!=="", matching=entered&&$("sweatContext").value===sweatSignature();
  $("sweat-status").textContent=entered?(matching?"Schweißrate gilt für die aktuell bestätigten Bedingungen.":"Gespeicherte Schweißrate passt nicht automatisch zu diesen Bedingungen. Nur bestätigen, wenn die Messung vergleichbar ist."):"Ohne passende Messung werden grobe Planungsschätzungen angezeigt.";
  $("confirm-sweat").hidden=!entered||matching;
@@ -225,4 +246,4 @@ function setStatus(ready){appStatus.textContent=ready?(standalone?"Web-App berei
 if("serviceWorker" in navigator&&location.protocol!=="file:"){
  navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setStatus(true)).catch(()=>setStatus(false));
 }else setStatus(false);
-</script><script src="pdf-export.js"></script></body></html>
+</script><script src="pdf-export.js?v=2.5"></script></body></html>
