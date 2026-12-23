@@ -28,7 +28,7 @@
     function rect(x,top,w,h,col){cmds.push(color(col)+" rg "+x.toFixed(2)+" "+(H-top-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re f")}
     function finishPage(){
       rect(margin,H-44,contentW,.7,[.84,.88,.90]);
-      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.2  |  "+report.date,9,false,palette.muted);
+      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.3  |  "+report.date,9,false,palette.muted);
       text(W-margin-36,H-27,"Seite "+(out.length+1),9,false,palette.muted);
       out.push(cmds.join("\n")+"\n");
     }
@@ -95,14 +95,21 @@
     const tiles=[...document.querySelectorAll("#results .tile")];
     if(tiles.length!==4)throw Error("Bitte zunächst gültige Eingaben machen.");
     const now=new Date();
-    const context=[sel("mode")+" · "+fmt(val("duration"))+" min · "+sel("location"),
+    const context=[sel("mode")+" · "+fmt(val("duration"))+" min · "+sel("location"), $("intensity-info").textContent,
       "Temperatur: "+fmt(val("temp"))+" °C  |  Schwitzverhalten: "+sel("level")+"  |  Körpergewicht: "+fmt(val("weight"))+" kg",
       "Schweißrate: "+optional("sweat","l/h")+"  |  Schweiß-Natrium: "+optional("sweatna","mg/l")];
     const products=[
       row("sis","Stk.","SiS GO Isotonic")+"  |  "+row("gel","Stk.","Maurten Gel 100"),
       row("mix","Port.","Maurten Drink Mix 160")+"  |  "+row("cube","Port.","PowerBar Fuel Cubes"),
       row("vital","l","Vital Drink")+"  |  "+row("conc","ml/l","Konzentrat"),
-      row("salt","g","Zusätzliches Salz")+"  |  "+row("water","l","Wasser")];
+      row("salt","g","Zusätzliches Salz")+"  |  "+row("water","l","Wasser"),row("banana","Stk.","Banane")];
+    for(let i=1;i<=3;i++){
+      const count=Number(val("customQty"+i));
+      if(count>0){
+        const name=val("customName"+i).trim()||"Eigenes Produkt "+i;
+        products.push(name+": "+fmt(count)+" Port. · "+fmt(count*Number(val("customKH"+i)))+" g KH · "+fmt(count*Number(val("customNa"+i)))+" mg Natrium · "+fmt(count*Number(val("customMl"+i)))+" ml Getränk");
+      }
+    }
     const metrics=tiles.map(el=>({
       name:el.querySelector(".top").childNodes[0].textContent.trim(),
       badge:el.querySelector(".badge").textContent,
