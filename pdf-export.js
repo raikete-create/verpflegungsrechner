@@ -28,7 +28,7 @@
     function rect(x,top,w,h,col){cmds.push(color(col)+" rg "+x.toFixed(2)+" "+(H-top-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re f")}
     function finishPage(){
       rect(margin,H-44,contentW,.7,[.84,.88,.90]);
-      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.6  |  "+report.date,9,false,palette.muted);
+      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.6.1  |  "+report.date,9,false,palette.muted);
       text(W-margin-36,H-27,"Seite "+(out.length+1),9,false,palette.muted);
       out.push(cmds.join("\n")+"\n");
     }
@@ -101,7 +101,7 @@
     const products=[
       row("sis","Stk.","SiS GO Isotonic Tropisch")+"  |  "+row("sisElectro","Stk.","SiS GO Electrolyte Himbeere"),
       row("betaGel","Stk.","SiS Beta Fuel Gel Erdbeer-Limette")+"  |  "+row("betaDrink","Port.","SiS Beta Fuel 80"),
-      row("betaMixMl","ml/Port.","Beta Fuel Mischwasser")+"  |  Gesamt: "+fmt(Number(val("betaDrink"))*Number(val("betaMixMl"))/1000)+" l",
+      "Beta Fuel Mischwasser: "+(Number(val("betaDrink"))>0?fmt(Number(val("betaMixMl"))||600)+" ml/Port."+(Number(val("betaMixMl"))===0?" (Standard)":""):"keine Portionen")+"  |  Gesamt: "+fmt(Number(val("betaDrink"))*(Number(val("betaMixMl"))||600)/1000)+" l",
       row("cube","Sticks","PowerBar Fuel Cubes 30")+" ("+fmt(4*Number(val("cube")))+" Würfel)",
       row("gel","Stk.","Maurten Gel 100")+"  |  "+row("mix","Port.","Maurten Drink Mix 160"),
       row("vital","l","Vital Drink ZEROP Granatapfel-Cranberry")+"  |  "+row("conc","ml/l","Konzentrat"),
