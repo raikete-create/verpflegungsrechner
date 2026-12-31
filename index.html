@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#122638"><meta name="apple-mobile-web-app-title" content="Verpflegung">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
-<title>Triathlon-Verpflegungsrechner 2.6.1</title>
+<title>Triathlon-Verpflegungsrechner 2.7.0</title>
 <style>
 :root{color-scheme:light;--ink:#172b3b;--muted:#526679;--border:#dce4e9;--blue:#126a82;--bg:#edf2f5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
@@ -18,9 +18,11 @@ main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:w
 #temp-heat{font-weight:600;display:block;font-size:13px}
 #temp-heat[data-heat="green"]{color:#17562e}#temp-heat[data-heat="yellow"]{color:#6b550a}#temp-heat[data-heat="orange"]{color:#844408}#temp-heat[data-heat="red"]{color:#8c2630}
 @media print{#temp[data-heat]{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.catalog-head span{float:right;font-size:12px;color:var(--blue);margin-left:8px}.catalog-controls{margin:12px 0}.catalog-row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px 12px;align-items:center;border-bottom:1px solid #e8edf0;padding:12px 0}.catalog-row strong{display:block;font-size:15px}.catalog-row small{display:block}.catalog-row .qty,.catalog-row .mix-water{font-size:12px}.catalog-row .mix-water{grid-column:1/-1;display:grid;grid-template-columns:1fr 100px;align-items:center;margin-top:3px}.catalog-row .source-link{font-size:12px}.catalog-active{background:#edf6f8;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:12px}.catalog-row[data-selected="true"]{border-left:3px solid #126a82;padding-left:9px}.no-catalog{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.catalog-row{grid-template-columns:minmax(0,1fr) 88px}.catalog-row .mix-water{grid-template-columns:1fr 88px}}
 </style></head>
 <body><main>
-<header><img src="icon-180.png" alt=""><div><h1>Verpflegungsrechner 2.6.1</h1><p>Triathlon · Lauftraining · Wettkampf</p></div></header><div id="appstatus" class="note" role="status">Web-App wird vorbereitet …</div>
+<header><img src="icon-180.png" alt=""><div><h1>Verpflegungsrechner 2.7.0</h1><p>Triathlon · Lauftraining · Wettkampf</p></div></header><div id="appstatus" class="note" role="status">Web-App wird vorbereitet …</div>
 <section><h2>Belastung &amp; Umgebung</h2><div class="fields">
 <label>Einheit<select id="mode"><option value="easy">Lockeres Training</option><option value="hard">Intensives Lauftraining</option><option value="long">Langer Lauf</option><option value="half" selected>Halbmarathon</option><option value="bike">Radtraining / Triathlon-Rad</option><option value="bikeTri">Mitteldistanz – Radstrecke</option></select></label>
 <label>Trainingsintensität<select id="intensity"><option value="auto" selected>Automatisch (je nach Einheit)</option><option value="ga1">GA1 – locker / Grundlage</option><option value="ga2">GA2 – zügig / Ausdauer</option><option value="threshold">Schwelle / intensiv</option><option value="race">Wettkampf</option></select><small id="intensity-info">Kohlenhydrate und Flüssigkeit berücksichtigen die Intensität.</small></label>
@@ -47,7 +49,7 @@ main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:w
 <div class="product"><label for="salt">Zusätzliches Salz<small>Gramm gesamt über alle Getränke (nicht g/l oder Natrium)</small></label><input id="salt" type="number" min="0" max="50" step="any" value="0.5"></div>
 <div class="product"><label for="banana">Banane (mittelgroß)<small>ca. 24 g verfügbare KH / 105 kcal</small></label><input id="banana" type="number" min="0" max="100" step="any" value="0"></div>
 <div class="product"><label for="water">Zusätzliches Wasser<small>Liter</small></label><input id="water" type="number" min="0" max="50" step="any" value="0"></div>
-</div><details class="custom-details" id="vital-nutrition"><summary>Vital Drink – Nährwerte des Konzentrats anpassen</summary><p class="muted">Voreinstellung aus veröffentlichten Nährwertangaben für Granatapfel-Cranberry; die Angaben unterschiedlicher Händler weichen ab. Bitte mit deiner Flasche abgleichen. Je 100 ml Konzentrat, nicht je 100 ml fertiges Getränk.</p><div class="fields">
+</div><details class="custom-details" id="catalog-details"><summary class="catalog-head">Weiterer Produktkatalog <span id="catalog-summary">20 Produkte</span></summary><p class="muted">Hersteller und Produktart auswählen. Die bisherigen Favoriten oben bleiben erhalten. Mengen aus allen Herstellern werden zusammen berechnet (nicht doppelt eintragen).</p><div class="fields catalog-controls"><label>Hersteller<select id="catalog-brand"><option value="">Alle Hersteller</option></select></label><label>Produktart<select id="catalog-type"><option value="">Alle Produktarten</option></select></label></div><div id="catalog-active" class="catalog-active" aria-live="polite">Keine weiteren Produkte ausgewählt.</div><div id="catalog-products"></div><p id="catalog-empty" class="no-catalog" hidden>Keine Produkte für diese Auswahl.</p><p class="muted">Werte je angegebener Portion, Stand 31.12.2026. Etikett der konkreten Sorte hat Vorrang. Bei Getränkepulver und Elektrolyttabletten das tatsächlich verzehrte Mischwasser pro Portion eintragen: z. B. zwei Portionen in 500 ml = 250 ml je Portion. Mischwasser nicht nochmals als Wasser zählen. Flüssige Gels zählen wie bisher nicht als Getränk. Koffeinwerte werden informativ summiert.</p></details><details class="custom-details" id="vital-nutrition"><summary>Vital Drink – Nährwerte des Konzentrats anpassen</summary><p class="muted">Voreinstellung aus veröffentlichten Nährwertangaben für Granatapfel-Cranberry; die Angaben unterschiedlicher Händler weichen ab. Bitte mit deiner Flasche abgleichen. Je 100 ml Konzentrat, nicht je 100 ml fertiges Getränk.</p><div class="fields">
 <label>KH (g / 100 ml)<input id="vitalKH" type="number" min="0" max="100" step="any" value="0.8"></label>
 <label>Energie (kcal / 100 ml)<input id="vitalKcal" type="number" min="0" max="900" step="any" value="52"></label>
 <label>Salz (g / 100 ml)<input id="vitalSalt" type="number" min="0" max="100" step="any" value="1"></label>
@@ -88,7 +90,7 @@ main{max-width:1060px;margin:auto;padding:24px}header{background:#122638;color:w
 <p>Bei Erkrankungen oder ärztlich verordneter Flüssigkeits-/Salzbeschränkung gelten individuelle medizinische Vorgaben. Bei sehr hoher Schweißrate individuelle Beratung erwägen.</p></details></section>
 <section class="actions"><button type="button" id="export-pdf">PDF erstellen / drucken</button><button type="button" class="secondary" id="reset">Beispiel zurücksetzen</button></section>
 <section id="pdf-panel" hidden aria-live="polite"><h2>Dein PDF</h2><p id="pdf-status">Die PDF-Datei wurde erstellt.</p><div class="actions"><a id="pdf-download" class="button-link" download>PDF speichern / öffnen</a><button type="button" id="pdf-share" hidden>PDF teilen / drucken</button></div><p class="muted">Auf dem iPhone im Teilen-Menü „In Dateien sichern“ oder „Drucken“ wählen.</p></section>
-<footer>Version 2.6.1 · Web-App · Eingaben werden lokal auf diesem Gerät gespeichert; keine Übertragung der Eingaben.</footer>
+<footer>Version 2.7.0 · Web-App · Eingaben werden lokal auf diesem Gerät gespeichert; keine Übertragung der Eingaben.</footer>
 </main><script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -104,6 +106,301 @@ function band(x,l,h,scale=Math.max(h-l,h*.25,0.01)){
 function tile(name,value,detail,cls="neutral",badge=labels[cls]){return '<div class="tile '+cls+'"><div class="top">'+name+'<span class="badge">'+badge+'</span></div><strong>'+value+'</strong><small>'+detail+'</small></div>'}
 function total(name,value){return '<div class="total"><small>'+name+'</small><strong>'+value+'</strong></div>'}
 function valid(ids){return ids.every(id=>$(id).validity.valid&&($(id).value===""||Number.isFinite(n(id))))}
+// Herstellerunabhängiger, portabler Produktkatalog. Mengen je Etikett-Portion; ml nur für Getränke.
+const productCatalog = [
+  {
+    "id": "maurten160",
+    "brand": "Maurten",
+    "name": "Gel 160",
+    "type": "Gel",
+    "portion": "1 Gel (65 g)",
+    "kh": 40,
+    "na": 32,
+    "kcal": 160,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://media.deichmann.com/is/content/deichmann/osp/shopimages/56510031_factsheet-neu.pdf"
+  },
+  {
+    "id": "maurten320",
+    "brand": "Maurten",
+    "name": "Drink Mix 320",
+    "type": "Getränkepulver",
+    "portion": "1 Beutel (83 g)",
+    "kh": 78,
+    "na": 248,
+    "kcal": 320,
+    "caffeine": 0,
+    "ml": 500,
+    "source": "https://media.deichmann.com/is/content/deichmann/56520035_factsheet.pdf"
+  },
+  {
+    "id": "pbOriginal",
+    "brand": "PowerBar",
+    "name": "PowerGel Original Green Apple",
+    "type": "Gel",
+    "portion": "1 Gel (41 g)",
+    "kh": 26,
+    "na": 205,
+    "kcal": 103,
+    "caffeine": 50,
+    "ml": 0,
+    "source": "https://www.powerbar.com/de-de/products/powergel-original"
+  },
+  {
+    "id": "pbFuel30Caf",
+    "brand": "PowerBar",
+    "name": "Fuel Gel 30 Lemon + Caffeine",
+    "type": "Gel",
+    "portion": "1 Gel (50 ml)",
+    "kh": 30,
+    "na": 202,
+    "kcal": 121,
+    "caffeine": 100,
+    "ml": 0,
+    "source": "https://www.powerbar.com/de-de/products/fuel-gel-30?variant=55795637420412"
+  },
+  {
+    "id": "pf30",
+    "brand": "Precision Fuel & Hydration",
+    "name": "PF 30 Gel Original",
+    "type": "Gel",
+    "portion": "1 Gel (51 g)",
+    "kh": 30,
+    "na": 0,
+    "kcal": 120,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://thefeed.com/products/precision-fuel-and-hydration-pf30-gel"
+  },
+  {
+    "id": "pf90",
+    "brand": "Precision Fuel & Hydration",
+    "name": "PF 90 Gel Original",
+    "type": "Gel",
+    "portion": "1 Beutel (153 g)",
+    "kh": 90,
+    "na": 0,
+    "kcal": 360,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://thefeed.com/products/precision-fuel-and-hydration-pf90-gel"
+  },
+  {
+    "id": "ph1000",
+    "brand": "Precision Fuel & Hydration",
+    "name": "PH 1000 (10er-Röhrchen)",
+    "type": "Elektrolyttabletten",
+    "portion": "1 Tablette",
+    "kh": 3,
+    "na": 500,
+    "kcal": 10,
+    "caffeine": 0,
+    "ml": 500,
+    "source": "https://thefeed.com/products/precision-fuel-and-hydration-tablets-ph-1000"
+  },
+  {
+    "id": "guSaltCaramel",
+    "brand": "GU Energy Labs",
+    "name": "Original Gel Salted Caramel",
+    "type": "Gel",
+    "portion": "1 Gel (32 g)",
+    "kh": 22,
+    "na": 125,
+    "kcal": 100,
+    "caffeine": 20,
+    "ml": 0,
+    "source": "https://guenergy.co.nz/pages/gu-energy-gel-product-specification-information"
+  },
+  {
+    "id": "guRoctane",
+    "brand": "GU Energy Labs",
+    "name": "ROCTANE Blueberry Pomegranate",
+    "type": "Gel",
+    "portion": "1 Gel (32 g)",
+    "kh": 21,
+    "na": 125,
+    "kcal": 100,
+    "caffeine": 35,
+    "ml": 0,
+    "source": "https://www.gu-germany.de/roctane-gel/17100"
+  },
+  {
+    "id": "nsC30Gel",
+    "brand": "Neversecond",
+    "name": "C30 Energy Gel",
+    "type": "Gel",
+    "portion": "1 Gel (60 ml)",
+    "kh": 30,
+    "na": 200,
+    "kcal": 120,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://eu.never2.com/de-de/products/c30-energy-gel-12ct-60ml"
+  },
+  {
+    "id": "nsC30Drink",
+    "brand": "Neversecond",
+    "name": "C30 Sports Drink",
+    "type": "Getränkepulver",
+    "portion": "1 Messlöffel (32 g)",
+    "kh": 30,
+    "na": 200,
+    "kcal": 120,
+    "caffeine": 0,
+    "ml": 500,
+    "source": "https://eu.never2.com/products/c30-sports-drink-640g"
+  },
+  {
+    "id": "enervitCarbo",
+    "brand": "Enervit",
+    "name": "Carbo Gel C2:1PRO Lemon Sodium",
+    "type": "Gel",
+    "portion": "1 Gel (60 ml)",
+    "kh": 40,
+    "na": 200,
+    "kcal": null,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://www.enervit.com/en/products/carbo-gel-c-2-1-pro-sodium.html"
+  },
+  {
+    "id": "high5Mango",
+    "brand": "HIGH5",
+    "name": "Energy Gel Mango",
+    "type": "Gel",
+    "portion": "1 Gel (40 g)",
+    "kh": 23,
+    "na": 20,
+    "kcal": 91,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://high5.cz/produkt/energygel/"
+  },
+  {
+    "id": "esHigh50",
+    "brand": "226ERS",
+    "name": "High Energy Gel Salted Speculoos",
+    "type": "Gel",
+    "portion": "1 Gel (76 g)",
+    "kh": 50,
+    "na": 250,
+    "kcal": 201,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://www.226ers.com/en/products/high-energy-gel-76g-62291"
+  },
+  {
+    "id": "amacxTurbo",
+    "brand": "Amacx",
+    "name": "Turbo Gel Neutral",
+    "type": "Gel",
+    "portion": "1 Gel (60 ml)",
+    "kh": 40,
+    "na": 200,
+    "kcal": 160,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://amacx.com/en-de/products/turbo-gel-neutral"
+  },
+  {
+    "id": "clifMountain",
+    "brand": "CLIF",
+    "name": "BLOKS Mountain Berry",
+    "type": "Chews / Riegel",
+    "portion": "3 Würfel (aus Angaben für 12)",
+    "kh": 23,
+    "na": 50,
+    "kcal": 94.5,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://eu.clifbar.com/en/products/clif-bloks-energy-chews-mountain-berry/"
+  },
+  {
+    "id": "sponserPure",
+    "brand": "SPONSER",
+    "name": "Liquid Energy Pure Neutral",
+    "type": "Gel",
+    "portion": "1 Tube (70 g)",
+    "kh": 48,
+    "na": 250,
+    "kcal": 194,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://sponser.com/products/liquid-energy-pure-neutral"
+  },
+  {
+    "id": "dextroBlack",
+    "brand": "Dextro Energy",
+    "name": "Liquid Gel Blackcurrant + Sodium",
+    "type": "Gel",
+    "portion": "1 Gel (60 ml)",
+    "kh": 28,
+    "na": 240,
+    "kcal": 118,
+    "caffeine": 0,
+    "ml": 0,
+    "source": "https://dextro-energy.com/products/liquid-gel-black-currant"
+  },
+  {
+    "id": "tailwindNaked",
+    "brand": "Tailwind Nutrition",
+    "name": "Endurance Fuel (koffeinfrei)",
+    "type": "Getränkepulver",
+    "portion": "1 Messlöffel (27 g)",
+    "kh": 25,
+    "na": 310,
+    "kcal": 100,
+    "caffeine": 0,
+    "ml": 500,
+    "source": "https://tailwindnutrition.com/pages/endurance-fuel-speciality"
+  },
+  {
+    "id": "isostarOrange",
+    "brand": "Isostar",
+    "name": "Hydrate & Perform Orange",
+    "type": "Getränkepulver",
+    "portion": "1 Portion (40 g)",
+    "kh": 35,
+    "na": 440,
+    "kcal": 149,
+    "caffeine": 0,
+    "ml": 500,
+    "source": "https://www.layenberger.com/products/isostar-hydrate-perform-grapefruit-kopie"
+  }
+];
+function initCatalog(){
+ const dest=$("catalog-products"), brand=$("catalog-brand"),type=$("catalog-type");
+ for(const b of [...new Set(productCatalog.map(p=>p.brand))].sort((a,b)=>a.localeCompare(b,"de")))brand.add(new Option(b,b));
+ for(const t of [...new Set(productCatalog.map(p=>p.type))].sort((a,b)=>a.localeCompare(b,"de")))type.add(new Option(t,t));
+ for(const p of productCatalog){
+  const row=document.createElement("div");row.className="catalog-row";row.id="catRow_"+p.id;
+  const info=document.createElement("div");const name=document.createElement("strong");name.textContent=p.brand+" · "+p.name;info.append(name);
+  const meta=document.createElement("small");meta.textContent=p.portion+" · "+fmt(p.kh,1)+" g KH · "+fmt(p.na,1)+" mg Natrium · "+(p.kcal===null?"ca. "+fmt(p.kh*4,1):fmt(p.kcal,1))+" kcal"+(p.caffeine?" · "+p.caffeine+" mg Koffein":"");info.append(meta);
+  const ref=document.createElement("a");ref.className="source-link";ref.href=p.source;ref.target="_blank";ref.rel="noopener noreferrer";ref.textContent="Nährwertquelle";info.append(ref);
+  const qty=document.createElement("label");qty.className="qty";qty.textContent="Portionen";const inp=document.createElement("input");inp.type="number";inp.id="catQty_"+p.id;inp.min="0";inp.max="100";inp.step="any";inp.value="0";inp.setAttribute("aria-label",p.brand+" "+p.name+" Portionen");qty.append(inp);row.append(info,qty);
+  if(p.ml){const mix=document.createElement("label");mix.className="mix-water";mix.textContent="Getränk je Portion (ml)";const m=document.createElement("input");m.type="number";m.id="catMl_"+p.id;m.min="0";m.max="5000";m.step="any";m.value=String(p.ml);m.setAttribute("aria-label",p.brand+" "+p.name+" Getränkemenge je Portion in ml");mix.append(m);row.append(mix);}
+  dest.append(row);
+ }
+}
+initCatalog();
+const catalogIds=productCatalog.flatMap(p=>["catQty_"+p.id,...(p.ml?["catMl_"+p.id]:[])]);
+function catalogTotals(){
+ const out={kh:0,na:0,kcal:0,litres:0,drinkNa:0,caffeine:0,estimated:false,defaults:[],items:[]};
+ for(const p of productCatalog){const count=n("catQty_"+p.id);if(!(count>0))continue;const ml=p.ml?(n("catMl_"+p.id)||p.ml):0;
+  if(p.ml&&n("catMl_"+p.id)===0)out.defaults.push(p.brand+" "+p.name+": "+p.ml+" ml/Portion als Planungsstandard");
+  out.kh+=p.kh*count;out.na+=p.na*count;out.kcal+=(p.kcal===null?p.kh*4:p.kcal)*count;out.litres+=ml*count/1000;out.caffeine+=p.caffeine*count;if(ml>0)out.drinkNa+=p.na*count;if(p.kcal===null)out.estimated=true;
+  out.items.push({p,count,ml});
+ }return out;
+}
+function updateCatalogUI(){
+ const selected=[],brand=$("catalog-brand").value,type=$("catalog-type").value;let shown=0;
+ for(const p of productCatalog){const count=n("catQty_"+p.id),row=$("catRow_"+p.id),matches=(!brand||brand===p.brand)&&(!type||type===p.type);row.hidden=!matches;row.dataset.selected=String(count>0);if(matches)shown++;if(count>0)selected.push(p.brand+" "+p.name+" × "+fmt(count,2));}
+ $("catalog-summary").textContent=productCatalog.length+" Produkte · "+selected.length+" genutzt";
+ $("catalog-active").textContent=selected.length?"Im Plan: "+selected.join(" · "):"Keine weiteren Produkte ausgewählt.";
+ $("catalog-empty").hidden=shown>0;
+}
+function catalogReportRows(){return catalogTotals().items.map(({p,count,ml})=>p.brand+" "+p.name+": "+fmt(count,2)+" × "+p.portion+" · "+fmt(count*p.kh,1)+" g KH · "+fmt(count*p.na,1)+" mg Natrium"+(ml?" · "+fmt(count*ml,1)+" ml Getränk":"")+(p.caffeine?" · "+fmt(count*p.caffeine,1)+" mg Koffein":""));}
 const required=["duration","temp","weight","sis","sisElectro","betaGel","betaDrink","gel","mix","cube","vital","conc","salt","water","banana","vitalKH","vitalKcal","vitalSalt"];
 const customIds=[1,2,3].flatMap(i=>["customQty","customKH","customNa","customMl"].map(k=>k+i));
 const customKcalIds=[1,2,3].map(i=>"customKcal"+i);
@@ -170,17 +467,20 @@ function updateTemperatureIndicator(intensity){
 }
 function update(){
  const intensity=intensityMode();
+ updateCatalogUI();
  updateTemperatureIndicator(intensity);
  const entered=$("sweat").value!=="", matching=entered&&$("sweatContext").value===sweatSignature();
  $("sweat-status").textContent=entered?(matching?"Schweißrate gilt für die aktuell bestätigten Bedingungen.":"Gespeicherte Schweißrate passt nicht automatisch zu diesen Bedingungen. Nur bestätigen, wenn die Messung vergleichbar ist."):"Ohne passende Messung werden grobe Planungsschätzungen angezeigt.";
  $("confirm-sweat").hidden=!entered||matching;
  $("intensity-info").textContent="Aktiv: "+intensityNames[intensity]+($("intensity").value==="auto"?" (automatisch)":"");
- if(!valid([...required,...customIds,...customKcalIds,"sweat","sweatna","humidity","betaMixMl"])||[...required,...customIds].some(id=>$(id).value==="")){
+ if(!valid([...required,...customIds,...customKcalIds,...catalogIds,"sweat","sweatna","humidity","betaMixMl"])||[...required,...customIds].some(id=>$(id).value==="")){
  if(!valid(["vitalKH","vitalKcal","vitalSalt"])||["vitalKH","vitalKcal","vitalSalt"].some(id=>$(id).value===""))$("vital-nutrition").open=true;
  $("results").innerHTML='<p class="error">Bitte alle Pflichtwerte gültig und nicht negativ eingeben.</p>';$("totals").innerHTML="";$("note").textContent="";return}
  const t=n("duration")/60, mode=$("mode").value, loc=$("location").value, level=$("level").value, temp=n("temp"), weight=n("weight");
  const a=n("sis"),b=n("gel"),c=n("mix"),d=n("cube"),v=n("vital"),q=v*n("conc"),salt=n("salt");
- const banana=n("banana"),extra=customTotals();
+ const banana=n("banana"),extra=customTotals(),catalog=catalogTotals();
+ for(const key of ["kh","na","kcal","litres","drinkNa"])extra[key]+=catalog[key];
+ extra.estimated=extra.estimated||catalog.estimated;
  const electro=n("sisElectro"),betaGel=n("betaGel"),betaDrink=n("betaDrink"),betaMixWater=n("betaMixMl")||600,betaLitres=betaDrink*betaMixWater/1000;
  const vitalKh=q*n("vitalKH")/100,vitalEnergy=q*n("vitalKcal")/100,vitalNa=q*n("vitalSalt")*400/100;
  const f=v+c*.5+betaLitres+n("water")+extra.litres;
@@ -194,7 +494,9 @@ function update(){
  if(kr<kl)notes.push("Kohlenhydrate: "+fmt(kl*t-kh,1)+" g unter dem unteren Planungswert für "+intensityNames[intensity]+". Bei Bedarf durch Getränke, Lebensmittel oder Gels ergänzen; Verträglichkeit berücksichtigen.");
  if(kr>khigh)notes.push("Kohlenhydrate: über dem Orientierungsbereich für "+intensityNames[intensity]+". Kein Automatismus zur Reduktion: Verpflegung an Trainingsziel, Vorverpflegung, Verträglichkeit und Erholung anpassen.");
  if(khigh>=90)notes.push("Wettkampf-/Intensivbereich: hohe KH-Raten mit trainierter Verträglichkeit und passenden Kohlenhydratquellen erproben.");
- if(extra.estimated)notes.push("Energie eigener Produkte ohne kcal-Angabe: nur auf Basis eingetragener KH geschätzt; übrige Nährstoffe fehlen.");
+ if(extra.estimated)notes.push("Energie bei Produkten ohne bestätigten kcal-Wert: anhand der Kohlenhydrate geschätzt; Etikett prüfen.");
+ if(catalog.caffeine>0)notes.push("Koffein aus dem neuen Katalog: "+fmt(catalog.caffeine,1)+" mg gesamt. Andere Koffeinquellen sind nicht enthalten.");
+ if(catalog.defaults.length)notes.push("Nicht eingetragenes Mischwasser: "+catalog.defaults.join("; ")+". Tatsächliche Menge prüfen.");
  if(betaDrink>0)notes.push("Beta Fuel 80: "+fmt(betaDrink*82,1)+" g Pulver · "+fmt(betaLitres,2)+" l Mischwasser in der Flüssigkeitsbilanz enthalten. Nahezu kein Natrium aus dem Pulver.");
  if(betaDrink>0&&n("betaMixMl")===0)notes.push("Keine Wassermenge für Beta Fuel eingetragen: 600 ml je Portion nach Herstellerstandard werden automatisch als Mischwasser berücksichtigt. Falls anders gemischt, bitte tatsächliche Menge eintragen.");
  if(betaDrink>0&&betaMixWater!==600)notes.push("Beta Fuel 80: Mischwasser weicht von 600 ml je Portion laut Hersteller ab. Packungsanleitung und Verträglichkeit berücksichtigen.");
@@ -258,6 +560,7 @@ function persist(){try{const data={};fields.forEach(el=>data[el.id]=el.value);lo
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved&&typeof saved==="object"){fields.forEach(el=>{if(typeof saved[el.id]==="string"){if(el.tagName==="SELECT"){if([...el.options].some(o=>o.value===saved[el.id]))el.value=saved[el.id]}else el.value=saved[el.id]}});}}catch(e){}
 fields.forEach(el=>el.addEventListener("input",()=>{if(el.id==="sweat")$("sweatContext").value=sweatSignature();update();measurement();persist()}));
 $("confirm-sweat").addEventListener("click",()=>{$("sweatContext").value=sweatSignature();update();persist()});
+if(productCatalog.some(p=>n("catQty_"+p.id)>0))$("catalog-details").open=true;
 if([1,2,3].some(i=>n("customQty"+i)>0||$("customName"+i).value))$("custom-details").open=true;
 $("usesweat").addEventListener("click",persist);
 $("reset").addEventListener("click",()=>{fields.forEach((el,i)=>el.value=defaults[i]);update();measurement();persist()});
@@ -268,4 +571,4 @@ function setStatus(ready){appStatus.textContent=ready?(standalone?"Web-App berei
 if("serviceWorker" in navigator&&location.protocol!=="file:"){
  navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setStatus(true)).catch(()=>setStatus(false));
 }else setStatus(false);
-</script><script src="pdf-export.js?v=2.6.1"></script></body></html>
+</script><script src="pdf-export.js?v=2.7.0"></script></body></html>
