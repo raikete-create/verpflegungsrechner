@@ -28,7 +28,7 @@
     function rect(x,top,w,h,col){cmds.push(color(col)+" rg "+x.toFixed(2)+" "+(H-top-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re f")}
     function finishPage(){
       rect(margin,H-44,contentW,.7,[.84,.88,.90]);
-      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.7.0  |  "+report.date,9,false,palette.muted);
+      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.8.0  |  "+report.date,9,false,palette.muted);
       text(W-margin-36,H-27,"Seite "+(out.length+1),9,false,palette.muted);
       out.push(cmds.join("\n")+"\n");
     }
@@ -50,7 +50,7 @@
     for(const line of report.context)paragraph(line);
     y+=5;section("Verpflegung");
     for(const line of report.products)paragraph(line);
-    y+=5;section("Verpflegungsampel");
+    y+=5;section(report.metricHeading||"Verpflegungsampel");
     for(const metric of report.metrics){
       const rows=wrap(metric.detail,83);
       const height=36+rows.length*14;
@@ -85,6 +85,7 @@
     return new TextEncoder().encode(pdf);
   }
   if(typeof module!=="undefined"&&module.exports){module.exports={makePdf,pdfHex,wrap};return}
+  root.createFuelPlanPDF=makePdf;
   const $=id=>document.getElementById(id);
   const val=id=>$(id).value;
   const sel=id=>$(id).selectedOptions[0].textContent;
