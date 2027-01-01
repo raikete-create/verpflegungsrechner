@@ -28,7 +28,7 @@
     function rect(x,top,w,h,col){cmds.push(color(col)+" rg "+x.toFixed(2)+" "+(H-top-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re f")}
     function finishPage(){
       rect(margin,H-44,contentW,.7,[.84,.88,.90]);
-      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.8.1  |  "+report.date,9,false,palette.muted);
+      text(margin,H-27,"Triathlon-Verpflegungsrechner 2.8.2  |  "+report.date,9,false,palette.muted);
       text(W-margin-36,H-27,"Seite "+(out.length+1),9,false,palette.muted);
       out.push(cmds.join("\n")+"\n");
     }
